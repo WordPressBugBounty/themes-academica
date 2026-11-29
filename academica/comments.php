@@ -15,12 +15,20 @@ if ( post_password_required() )
 		<h2><?php comments_number( __( 'Leave a comment', 'academica' ) ); ?></h2>
 
 		<ol class="commentlist">
-			<?php wp_list_comments( 'avatar_size=40' ); ?>
+			<?php
+			wp_list_comments(
+				array(
+					'style'       => 'ol',
+					'avatar_size' => 48,
+					'short_ping'  => true,
+				)
+			);
+			?>
 		</ol>
 
 		<?php if ( get_comment_pages_count() > 1 && get_option( 'page_comments' ) ) : // are there comments to navigate through ?>
-		<nav id="comment-nav-below" class="navigation clearfix">
-			<h1 class="assistive-text"><?php _e( 'Comment navigation', 'academica' ); ?></h1>
+		<nav id="comment-nav-below" class="navigation" aria-labelledby="comment-nav-below-heading">
+			<h2 id="comment-nav-below-heading" class="assistive-text"><?php _e( 'Comment navigation', 'academica' ); ?></h2>
 			<span class="nav-previous"><?php previous_comments_link( __( '&larr; Older Comments', 'academica' ) ); ?></span>
 			<span class="nav-next"><?php next_comments_link( __( 'Newer Comments &rarr;', 'academica' ) ); ?></span>
 		</nav>

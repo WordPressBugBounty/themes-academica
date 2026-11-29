@@ -1,0 +1,112 @@
+.wpz-welcome-notice {
+    --academica-accent: var(--wp-admin-theme-color, #1b4f8f);
+    --academica-accent-dark: var(--wp-admin-theme-color-darker-10, #143d6e);
+    position: relative;
+    background-image: url("data:image/svg+xml,%3Csvg width='240' height='94' viewBox='0 0 56 164' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath opacity='0.1' d='M0 0H540V164H81.5C36.4888 164 0 127.511 0 82.5V0Z' fill='%230b7a6f'/%3E%3C/svg%3E%0A");
+    background-repeat: no-repeat;
+    background-position: center right;
+    background-size: contain;
+    border-left-width: 1px;
+    overflow: hidden;
+    -js-display: flex;
+    display: flex;
+    justify-content: flex-start;
+    padding: 5px 25px 0 15px;
+}
+
+.wpz-welcome-notice a {
+    font-weight: 600;
+}
+
+.wpz-welcome-notice .wpz-notice-image {
+    margin: 0 5px 0 0;
+    max-width: 250px;
+    -js-display: flex;
+    display: flex;
+    align-items: flex-end;
+}
+
+.wpz-welcome-notice .wpz-notice-image {
+    align-items: center;
+    margin-right: 20px;
+}
+
+.wpz-welcome-notice .wpz-notice-image img {
+    display: block;
+    height: auto;
+    margin: 15px 0;
+    border: 1px solid #dcdcde;
+}
+
+.wpz-welcome-notice .wpz-notice-text p a {
+    color: var(--academica-accent);
+}
+
+.wpz-welcome-notice .wpz-notice-text p a:hover {
+    text-decoration: none;
+}
+
+.wpz-welcome-notice h3 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.wpz-welcome-notice .button {
+    -js-display: inline-flex;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+    color: #fff;
+    background-color: var(--academica-accent);
+    padding: 3px 13px;
+    border: none;
+    transition: all 0.3s ease;
+    margin-right: 5px;
+}
+
+.wpz-welcome-notice .button:hover, .wpz-welcome-notice .button:active {
+    color: #fff;
+    background-color: var(--academica-accent-dark);
+}
+
+.wpz-welcome-notice .button.button-secondary {
+    color: var(--academica-accent);
+    border: 1px solid var(--academica-accent);
+    background-color: transparent;
+}
+
+.wpz-welcome-notice .button.button-secondary:hover, .wpz-welcome-notice .button.button-secondary:active {
+    background-color: color-mix(in srgb, var(--academica-accent) 6%, #fff);
+}
+
+.wpz-welcome-notice .wpz-welcome-notice-button {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.wpz-welcome-notice .wpz-welcome-notice-button .dashicons {
+    margin-right: 3px;
+    margin-top: 3px;
+    font-size: 16px;
+}
+
+.wpz-welcome-notice-hide {
+    text-decoration: none;
+}
+
+@media screen and (max-width: 600px) {
+    .wpz-welcome-notice {
+        background: #fff;
+        flex-direction: column;
+    }
+}
+
+/* Icon inside a notice button (review notice star): centred with the label */
+.wpz-welcome-notice .button .dashicons {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+    font-size: 16px;
+    line-height: 1;
+    vertical-align: middle;
+}

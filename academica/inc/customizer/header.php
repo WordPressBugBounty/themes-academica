@@ -100,7 +100,7 @@ function academica_admin_header_style() {
 		text-transform: uppercase;
 	}
 	#headimg h1 {
-		font-size: 24pt;
+		font-size: 32px;
 		line-height: 1.2;
 		margin: 0;
 	}
@@ -113,7 +113,7 @@ function academica_admin_header_style() {
 	}
 	#desc {
 		color: #0c5390;
-		font-size: 16pt;
+		font-size: 21px;
 		margin: 0;
 	}
 	#headimg img {
@@ -162,36 +162,50 @@ if ( ! function_exists( 'academica_header_style' ) ) :
  * @since Academica 1.2.2-wpcom
  */
 function academica_header_style() {
-	$header_text_color = get_header_textcolor();
-
-	// If no custom options for text are set, let's bail.
-	if ( get_theme_support( 'custom-header', 'default-text-color' ) === $header_text_color ) {
-		return;
-	}
-
-	// If we get this far, we have custom styles. Let's do this.
-	?>
-	<style type="text/css">
-	<?php
-		// Has the text been hidden?
-		if ( 'blank' == $header_text_color ) :
-	?>
-		#site-title,
-		#site-description {
-			position: absolute;
-			clip: rect(1px, 1px, 1px, 1px);
-		}
-	<?php
-		// If the user has set a custom color for the text use that.
-		else :
-	?>
-		#site-title,
-		#site-title a,
-		#site-description {
-			color: #<?php echo esc_attr( $header_text_color ); ?>;
-		}
-	<?php endif; ?>
-	</style>
-	<?php
+	// Header text colour and visibility are handled by the CSS variables in
+	// inc/customizer/bootstrap.php and the "academica-hide-header-text" body class.
 }
 endif; // academica_header_style
+/**
+ * Whether the header shows the search form (Customize > Header).
+ *
+ * @return bool
+ */
+function academica_show_header_search() {
+	return (bool) get_theme_mod( 'academica_header_search', true );
+}
+
+/**
+ * Customizer: Header section with the search form option (live preview).
+ *
+ * @param WP_Customize_Manager $wp_customize Customizer manager.
+ */
+function academica_header_customize_register( $wp_customize ) {
+	$wp_customize->add_section(
+		'academica_header',
+		array(
+			'title'    => __( 'Header', 'academica' ),
+			'priority' => 115,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'academica_header_search',
+		array(
+			'default'           => true,
+			'sanitize_callback' => 'rest_sanitize_boolean',
+			'transport'         => 'postMessage',
+		)
+	);
+
+	$wp_customize->add_control(
+		'academica_header_search',
+		array(
+			'type'        => 'checkbox',
+			'label'       => __( 'Show the search form', 'academica' ),
+			'description' => __( 'The search box on the right of the main menu.', 'academica' ),
+			'section'     => 'academica_header',
+		)
+	);
+}
+add_action( 'customize_register', 'academica_header_customize_register' );

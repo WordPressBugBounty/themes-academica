@@ -9,7 +9,9 @@
 	<meta charset="<?php bloginfo( 'charset' ); ?>" />
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
+	<?php if ( is_singular() && pings_open( get_queried_object() ) ) : ?>
 	<link rel="pingback" href="<?php bloginfo( 'pingback_url' ); ?>" />
+	<?php endif; ?>
 
 	<?php wp_head(); ?>
 
@@ -26,47 +28,13 @@
 
 	<?php $header_image = get_header_image(); ?>
 
-	<div id="header" class="clearfix" <?php if ( ! empty( $header_image ) ) : ?> style="background-image: url('<?php echo $header_image; ?>');" <?php endif; ?>>
+	<header id="header" class="clearfix" <?php if ( ! empty( $header_image ) ) : ?> style="background-image: url('<?php echo esc_url( $header_image ); ?>');" <?php endif; ?>>
 
 		<?php if ( ! empty( $header_image ) ) : ?><div class="header_overlay"><?php endif; ?>
 
 			<div class="inner-wrap">
 
-				<div id="logo" class="<?php academica_logo_position(); ?>">
-					<?php if ( ! academica_has_logo() ) : ?> 
-						<?php if ( is_front_page() && is_home() ) : ?>
-						<h1 id="site-title"> 
-						<?php else : ?>
-						<div id="site-title">
-						<?php endif; ?>
-					<?php else: ?>
-					<div class="site-logo">
-					<?php endif; ?>
-
-						<a href="<?php echo esc_url( home_url() ); ?>" title="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?> - <?php bloginfo( 'description' ); ?>" rel="home">
-
-							<?php
-							if ( ! academica_has_logo() ) :
-								bloginfo( 'name' );
-							else:
-								academica_logo();
-							endif;
-							?>
-
-						</a>
-
-					<?php if ( ! academica_has_logo() ) : ?> 
-						<?php if ( is_front_page() && is_home() ) : ?>
-						</h1> 
-						<?php else : ?>
-						</div>
-						<?php endif; ?>
-					<?php else: ?>
-					</div>
-					<?php endif; ?>
-
-					<p id="site-description"><?php bloginfo( 'description' ); ?></p>
-				</div><!-- end #logo -->
+				<?php academica_site_branding(); ?>
 
 			</div><!-- end .inner-wrap -->
 
@@ -74,45 +42,31 @@
 
 				<div class="inner-wrap">
 
-					<nav class="main-navbar" role="navigation" aria-label="<?php esc_attr_e( 'Primary Navigation', 'academica' ); ?>">
+					<?php // No menu assigned yet: academica_primary_menu_fallback() lists the pages. ?>
+						<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-menu">
+							<svg class="menu-toggle__icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2 4.5h16M2 10h16M2 15.5h16" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+							<span class="menu-toggle__label"><?php esc_html_e( 'Menu', 'academica' ); ?></span>
+						</button>
 
-	                    <div class="navbar-header">
-	                        <?php if (has_nav_menu( 'primary' )) { ?>
+						<nav id="site-navigation" class="main-navbar" aria-label="<?php esc_attr_e( 'Primary Navigation', 'academica' ); ?>">
+							<?php
+							wp_nav_menu(
+								array(
+									'theme_location' => 'primary',
+									'container'      => false,
+									'menu_id'        => 'primary-menu',
+									'menu_class'     => 'nav navbar-nav primary-menu',
+									'fallback_cb'    => 'academica_primary_menu_fallback',
+								)
+							);
+							?>
+						</nav><!-- #site-navigation -->
 
-	                           <a class="navbar-toggle" href="#menu-main-slide" aria-label="<?php esc_attr_e( 'Toggle mobile menu', 'academica' ); ?>" aria-expanded="false" aria-controls="menu-main-slide">
-	                               <span class="screen-reader-text"><?php _e( 'Toggle mobile menu', 'academica' ); ?></span>
-	                               <span class="icon-bar" aria-hidden="true"></span>
-	                               <span class="icon-bar" aria-hidden="true"></span>
-	                               <span class="icon-bar" aria-hidden="true"></span>
-	                           </a>
-
-
-	                           <?php wp_nav_menu( array(
-	                               'container_id'   => 'menu-main-slide',
-	                               'theme_location' => 'primary'
-	                           ) );
-	                       }  ?>
-
-	                    </div>
-
-
-	                    <div id="navbar-main">
-
-	                        <?php if (has_nav_menu( 'primary' )) {
-	                            wp_nav_menu( array(
-	                                'menu_class'     => 'nav navbar-nav dropdown sf-menu',
-	                                'theme_location' => 'primary'
-	                            ) );
-	                        } ?>
-
-
-	                    </div><!-- #navbar-main -->
-
-	                </nav><!-- .navbar -->
-
-					<div id="search">
+					<?php if ( academica_show_header_search() || is_customize_preview() ) : // In the Customizer it stays in the page, hidden, so the option previews live. ?>
+					<div id="search"<?php echo academica_show_header_search() ? '' : ' hidden'; ?>>
 						<?php get_search_form(); ?>
 					</div><!-- end #search -->
+					<?php endif; ?>
 
 				</div><!-- end .inner-wrap -->
 
@@ -120,7 +74,7 @@
 
 		<?php if ( ! empty( $header_image ) ) : ?></div><!-- end .header_overlay --><?php endif; ?>
 
-	</div><!-- end #header -->
+	</header><!-- end #header -->
 
 	<div id="wrap">
 		
